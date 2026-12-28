@@ -254,9 +254,9 @@
           <span style="font-size:1.5rem;font-weight:800;display:inline-block;margin-bottom:1rem;"><span style="color:var(--green)">Fleet</span><span style="color:#fff;">Wise</span></span>
           <p style="font-size:.83rem;line-height:1.8;max-width:360px;margin-bottom:1.5rem;">A consultora independente que transforma a gestão de frotas em Portugal num ativo estratégico. Simplifique, Otimize, Rentabilize.</p>
           <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
-            <a href="mailto:geral@fleetwise.pt" style="display:flex;align-items:center;gap:.4rem;color:rgba(255,255,255,.7);font-size:.82rem;text-decoration:none;transition:.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='rgba(255,255,255,.7)'">
+            <a href="mailto:geral@fleetwisesolutions.pt" style="display:flex;align-items:center;gap:.4rem;color:rgba(255,255,255,.7);font-size:.82rem;text-decoration:none;transition:.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='rgba(255,255,255,.7)'">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              geral@fleetwise.pt
+              geral@fleetwisesolutions.pt
             </a>
             <a href="tel:+351914038167" style="display:flex;align-items:center;gap:.4rem;color:rgba(255,255,255,.7);font-size:.82rem;text-decoration:none;transition:.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='rgba(255,255,255,.7)'">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.18 2 2 0 012.07 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.55-.55a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
@@ -333,6 +333,7 @@
 
 <div id="toast">✓ Pedido enviado com sucesso! Contactamos em 24h.</div>
 
+  <script src="leads.js"></script>
   <script>
   /* ── LOCAL DATA SOURCE (CSV — substituir por API quando disponível) ── */
   const CSV_RAW = `Region,Make,Model,Year,generation,trimLevel,baseMSRP_USD,baseMSRP_EUR,bodyType,numberOfDoors,seatingCapacity,engineType,engineDisplacement_CC,fuelType,horsepower_HP,torque_NM,transmissionType,numberOfForwardGears,driveWheelConfiguration,length_MM,width_MM,height_MM,wheelbase_MM,groundClearance_MM,curbWeight_KG,cargoVolume_LTR,standardTowingCapacity_KG,accelerationTime_0_100,fuelConsumption_L_100KM,emissionsCO2_G_KM,fuelCapacity_LTR,batteryCapacity_KWH,evRange_KM,frontTireSize,rearTireSize,numberOfAirbags,infotainmentScreenSize_IN,isDiscontinued
@@ -894,10 +895,7 @@ Global,BYD,Seal,2023,BYD EA1,AWD,52000,50000,Sedan,4,5,Dual Motor,0,BEV,530,670,
 
   function submitForm(e) {
     e.preventDefault();
-    closeModal();
-    const t = document.getElementById('toast');
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 4000);
+    sendLead(e.target, 'Comparador xEV', closeModal);
   }
 
   </script>
